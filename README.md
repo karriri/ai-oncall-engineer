@@ -1,9 +1,5 @@
 # AI On-Call Engineer
 
-An AI that reads your cloud logs and explains what went wrong, so nobody has to wake up at 3 AM.
-
-**Team:** Urazova A, Rudkovskaya A, Lilizov R, Kemelkhan A
-
 ## Idea
 
 A demo web app runs on AWS. When something breaks (high CPU, many HTTP 500 errors), a CloudWatch alarm starts the system. A Lambda function collects the recent logs and metrics, sends them to the Gemini API, and gets back a short incident report: what happened, the likely root cause, and what to do. The report is saved and sent by email.
