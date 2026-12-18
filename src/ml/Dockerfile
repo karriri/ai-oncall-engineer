@@ -7,6 +7,7 @@ RUN pip install --no-cache-dir -r ${LAMBDA_TASK_ROOT}/requirements.txt
 
 COPY handler.py ${LAMBDA_TASK_ROOT}/
 COPY common.py ${LAMBDA_TASK_ROOT}/
+COPY pipeline.py ${LAMBDA_TASK_ROOT}/
 COPY strategies/ ${LAMBDA_TASK_ROOT}/strategies/
 COPY models/ ${LAMBDA_TASK_ROOT}/models/
 

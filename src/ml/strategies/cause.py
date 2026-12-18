@@ -5,29 +5,25 @@ import numpy as np
 
 try:
     from .base import MLStrategy
-    from ..common import load, matrix, normalize, run
+    from ..pipeline import ModelPipeline
 except ImportError:
     from strategies.base import MLStrategy
-    from common import load, matrix, normalize, run
+    from pipeline import ModelPipeline
 
 
 class CauseStrategy(MLStrategy):
     """Определяет наиболее вероятную причину проблемы."""
 
     def execute(self, series):
-        m = load("cause")
+        model = ModelPipeline("cause")
 
-        if not m:
+        if not model.available:
             return {"available": False}
 
-        session, meta = m
+        meta = model.meta
+        x, _, _ = model.prepare(series)
 
-        x, _, _ = normalize(
-            matrix(series, meta["features"], meta["window"]),
-            meta
-        )
-
-        logits = run(session, x).astype(np.float64)
+        logits = model.predict(x).astype(np.float64)
 
         if not meta.get("outputs_probabilities"):
             e = np.exp(logits - logits.max())
@@ -37,7 +33,7 @@ class CauseStrategy(MLStrategy):
 
         return {
             "available": True,
-            "version": meta.get("version", "unknown"),
+            "version": model.version,
             "cause": meta["classes"][k],
             "probability": round(float(logits[k]), 3),
             "all": {

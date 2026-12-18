@@ -4,10 +4,10 @@
 from abc import ABC, abstractmethod
 
 try:  # Repository import: src.ml.handler
-    from .common import load
+    from .pipeline import ModelPipeline
     from .strategies import AnomalyStrategy, CauseStrategy, ForecastStrategy
 except ImportError:  # Lambda imports from LAMBDA_TASK_ROOT
-    from common import load
+    from pipeline import ModelPipeline
     from strategies import AnomalyStrategy, CauseStrategy, ForecastStrategy
 
 
@@ -53,10 +53,8 @@ def handler(event, context=None):
     if task == "info":
         models = {}
         for name in ("forecast", "cause", "anomaly"):
-            model = load(name)
-            models[name] = (
-                model[1].get("version", "unknown") if model else None
-            )
+            model = ModelPipeline(name)
+            models[name] = model.version if model.available else None
         return {"available": True, "models": models}
 
     factory_class = FACTORIES.get(task)

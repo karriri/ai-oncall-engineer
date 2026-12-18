@@ -3,30 +3,26 @@
 
 try:
     from .base import MLStrategy
-    from ..common import load, matrix, normalize, run
+    from ..pipeline import ModelPipeline
 except ImportError:
     from strategies.base import MLStrategy
-    from common import load, matrix, normalize, run
+    from pipeline import ModelPipeline
 
 
 class ForecastStrategy(MLStrategy):
     """Выполняет прогнозирование с помощью ONNX-модели."""
 
     def execute(self, series):
-        m = load("forecast")
+        model = ModelPipeline("forecast")
 
-        if not m:
+        if not model.available:
             return {"available": False}
 
-        session, meta = m
-        feats, horizons = meta["features"], meta["horizons"]
+        feats, horizons = model.meta["features"], model.meta["horizons"]
 
-        x, mean, std = normalize(
-            matrix(series, feats, meta["window"]),
-            meta
-        )
+        x, mean, std = model.prepare(series)
 
-        y = run(session, x) * std + mean
+        y = model.predict(x) * std + mean
 
         out = {}
 
@@ -42,7 +38,6 @@ class ForecastStrategy(MLStrategy):
 
         return {
             "available": True,
-            "version": meta.get("version", "unknown"),
+            "version": model.version,
             "forecast": out
         }
-
