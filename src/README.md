@@ -9,7 +9,11 @@ Their Docker build contexts are their respective directories.
 strategy (`forecast`, `cause`, or `anomaly`) and calls `execute(series)`. All
 strategies implement the shared `MLStrategy` interface in `strategies/base.py`.
 Shared ONNX model loading, time-series matrix construction, normalization, and
-inference live in `common.py`.
+inference live in `common.py`. Strategies do not call these functions directly:
+`pipeline.py` provides `ModelPipeline`, a Facade that exposes one model's
+availability, metadata, input preparation (`prepare`) and inference (`predict`).
+The handler selects a strategy through the Factory Method classes
+(`TaskProcessorFactory` and the `FACTORIES` registry).
 
 Model files and JSON metadata are copied from `models/`. When a task's ONNX
 model is absent, its strategy returns `{"available": false}` so the caller can

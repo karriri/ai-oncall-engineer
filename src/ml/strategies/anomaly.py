@@ -6,35 +6,30 @@ import numpy as np
 
 try:
     from .base import MLStrategy
-    from ..common import load, matrix, normalize, run
+    from ..pipeline import ModelPipeline
 except ImportError:
     from strategies.base import MLStrategy
-    from common import load, matrix, normalize, run
+    from pipeline import ModelPipeline
 
 
 class AnomalyStrategy(MLStrategy):
     """Обнаруживает аномалии с помощью ONNX-модели."""
 
     def execute(self, series):
-        m = load("anomaly")
+        model = ModelPipeline("anomaly")
 
-        if not m:
+        if not model.available:
             return {"available": False}
 
-        session, meta = m
+        x, _, _ = model.prepare(series)
 
-        x, _, _ = normalize(
-            matrix(series, meta["features"], meta["window"]),
-            meta
-        )
-
-        recon = run(session, x)
+        recon = model.predict(x)
         score = float(np.mean((recon - x) ** 2))
-        thr = float(meta.get("threshold", math.inf))
+        thr = float(model.meta.get("threshold", math.inf))
 
         return {
             "available": True,
-            "version": meta.get("version", "unknown"),
+            "version": model.version,
             "anomaly_score": round(score, 4),
             "is_anomaly": score > thr,
             "threshold": thr
