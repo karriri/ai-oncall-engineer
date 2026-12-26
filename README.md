@@ -1,4 +1,53 @@
-# AI On-Call Engineer
+<h1 align="center">AI On-Call Engineer · Kezekshi</h1>
+
+<p align="center">
+  <b>SFT6212 · Design Patterns — Refactoring AI On-Call Engineer</b><br>
+  Factory Method · Facade · Strategy
+</p>
+
+<p align="center">
+  <a href="https://github.com/karriri/ai-oncall-engineer/tree/main/src/ml"><img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white"></a>
+  <img alt="AWS" src="https://img.shields.io/badge/AWS-Lambda%20%C2%B7%20CloudWatch%20%C2%B7%20EventBridge-FF9900?logo=amazonwebservices&logoColor=white">
+  <img alt="ONNX" src="https://img.shields.io/badge/ONNX-Runtime-005CED?logo=onnx&logoColor=white">
+  <a href="https://d10v0po2fhhsv0.cloudfront.net"><img alt="Live demo" src="https://img.shields.io/badge/Live-demo-22c55e"></a>
+</p>
+
+Kezekshi is an AI on-call engineer for cloud applications. When a CloudWatch alarm fires, it collects logs and metrics, explains the incident with rules, ONNX models (forecast, cause, anomaly) and a small LLM, and sends the report to Telegram, e-mail and the web dashboard. In this project we refactored the ML and LLM modules with three design patterns, one from each category, and verified that the behaviour did not change.
+
+## 🎬 Exam video presentation
+
+Watch our project defence, including the system demo and the implementation of the three design patterns.
+
+▶️ **[Watch the project defence on YouTube](https://www.youtube.com/watch?v=ebTRjlwUkDM)**
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ebTRjlwUkDM">
+    <img src="video/cover.jpg" alt="Refactoring AI On-Call Engineer: project defence video" width="760">
+  </a>
+</p>
+
+## 📄 Defence materials
+
+| Material | File |
+|---|---|
+| Presentation (PDF, 13 slides) | [Refactoring_AI_On-Call_Engineer_Presentation.pdf](defence/Refactoring_AI_On-Call_Engineer_Presentation.pdf) |
+| Project report (DOCX) | [AI_On-Call_Engineer_Refactoring_Report.docx](defence/AI_On-Call_Engineer_Refactoring_Report.docx) |
+
+## 🧩 Design patterns in the code
+
+| Category | Pattern | Where | Pull request |
+|---|---|---|---|
+| Creational | Factory Method | [`src/ml/handler.py`](src/ml/handler.py): `TaskProcessorFactory` and three concrete factories | #2 |
+| Structural | Facade | [`src/ml/pipeline.py`](src/ml/pipeline.py): `ModelPipeline` over the ONNX subsystem | #3 |
+| Behavioral | Strategy | [`src/ml/strategies/`](src/ml/strategies): `MLStrategy`, `ForecastStrategy`, `CauseStrategy`, `AnomalyStrategy` | #1 |
+| Refactoring | Extract Module | [`src/llm/validation.py`](src/llm/validation.py): `valid()` and `clean()` | #1 |
+
+## 👥 Team
+
+Selimova Karina · Ryabinina Diana · Shyngysbayeva Ayaulym — group SIS-2412-CS<br>
+Instructor: Baimuratov Olimjon · IITU, Department of Cybersecurity · Almaty, 2026
+
+---
 
 ## Idea
 
