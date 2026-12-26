@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="https://www.youtube.com/watch?v=ebTRjlwUkDM"><img alt="Watch the defence video on YouTube" src="https://img.shields.io/badge/%E2%96%B6%20WATCH%20THE%20DEFENCE%20VIDEO-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="40"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/karriri/ai-oncall-engineer/tree/main/src/ml"><img alt="Python" src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white"></a>
   <img alt="AWS" src="https://img.shields.io/badge/AWS-Lambda%20%C2%B7%20CloudWatch%20%C2%B7%20EventBridge-FF9900?logo=amazonwebservices&logoColor=white">
   <img alt="ONNX" src="https://img.shields.io/badge/ONNX-Runtime-005CED?logo=onnx&logoColor=white">
@@ -14,7 +18,7 @@
 
 Kezekshi is an AI on-call engineer for cloud applications. When a CloudWatch alarm fires, it collects logs and metrics, explains the incident with rules, ONNX models (forecast, cause, anomaly) and a small LLM, and sends the report to Telegram, e-mail and the web dashboard. In this project we refactored the ML and LLM modules with three design patterns, one from each category, and verified that the behaviour did not change.
 
-## 🎬 Exam video presentation
+## 🎬 Exam video presentation (YouTube)
 
 Watch our project defence, including the system demo and the implementation of the three design patterns.
 
@@ -30,6 +34,7 @@ Watch our project defence, including the system demo and the implementation of t
 
 | Material | File |
 |---|---|
+| 🎬 Defence video | [Watch on YouTube](https://www.youtube.com/watch?v=ebTRjlwUkDM) |
 | Presentation (PDF, 13 slides) | [Refactoring_AI_On-Call_Engineer_Presentation.pdf](defence/Refactoring_AI_On-Call_Engineer_Presentation.pdf) |
 | Project report (DOCX) | [AI_On-Call_Engineer_Refactoring_Report.docx](defence/AI_On-Call_Engineer_Refactoring_Report.docx) |
 

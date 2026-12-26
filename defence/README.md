@@ -1,9 +1,15 @@
-<h1 align="center">Project Defence · Refactoring AI On-Call Engineer</h1>
+<h1 align="center">🎬 Project Defence: Video, Presentation and Report</h1>
 
 <p align="center">
   <b>SFT6212 · Design Patterns</b><br>
   Factory Method · Facade · Strategy
 </p>
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ebTRjlwUkDM"><img alt="Watch the defence video on YouTube" src="https://img.shields.io/badge/%E2%96%B6%20WATCH%20THE%20DEFENCE%20VIDEO-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="40"></a>
+</p>
+
+<p align="center"><b>🎬 This folder contains the defence video (YouTube), the presentation and the report.</b><br>Click the cover below to watch the video.</p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=ebTRjlwUkDM">
@@ -19,6 +25,7 @@
 
 | Material | File |
 |---|---|
+| 🎬 Defence video | [Watch on YouTube](https://www.youtube.com/watch?v=ebTRjlwUkDM) |
 | Presentation (PDF, 13 slides) | [Refactoring_AI_On-Call_Engineer_Presentation.pdf](Refactoring_AI_On-Call_Engineer_Presentation.pdf) |
 | Project report (DOCX) | [AI_On-Call_Engineer_Refactoring_Report.docx](AI_On-Call_Engineer_Refactoring_Report.docx) |
 
